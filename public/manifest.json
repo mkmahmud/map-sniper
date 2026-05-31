@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Maps Lead Sniper",
+  "version": "0.1.0",
+  "description": "Fast Google Maps lead scraper for personal use.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "https://www.google.com/maps*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps",
+        "https://www.google.com/maps*",
+        "https://www.google.com/maps/*"
+      ],
+      "js": ["content.js"],
+      "css": ["assets/style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
